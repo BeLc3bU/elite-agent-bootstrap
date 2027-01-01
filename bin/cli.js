@@ -1698,6 +1698,94 @@ async function cmdSync(targetDir, commitMsg) {
 }
 
 // ==========================================
+// Estándar Abierto Agent Skills (agentskills.io / AAIF)
+// ==========================================
+function cmdSkills(targetDir, subAction = 'validate') {
+  printBanner();
+  const { validateSkills } = require('../lib/standards/StandardsValidator');
+
+  if (subAction === 'validate' || subAction === 'val' || subAction === 'check') {
+    log(`\n🔍 Validando Agent Skills (agentskills.io / AAIF) en: ${colors.bold}${path.join(targetDir, 'skills')}${colors.reset}\n`, colors.cyan);
+    const result = validateSkills(targetDir);
+
+    if (!result.valid) {
+      log(`❌ Se detectaron ${result.errors.length} violaciones del estándar Agent Skills:`, colors.red);
+      result.errors.forEach(e => log(`   - ${e}`, colors.red));
+      process.exit(1);
+    }
+
+    if (result.warnings.length > 0) {
+      log(`⚠️  Advertencias de portabilidad (${result.warnings.length}):`, colors.yellow);
+      result.warnings.forEach(w => log(`   - ${w}`, colors.yellow));
+    }
+
+    log(`✅ Estándar Agent Skills válido (agentskills.io / AAIF): ${result.skills.length} skills auditadas y sincronizadas sin violaciones.\n`, colors.green);
+    return;
+  }
+
+  if (subAction === 'list' || subAction === 'ls') {
+    const result = validateSkills(targetDir);
+    log(`\n🧩 Catálogo de Agent Skills (agentskills.io / AAIF): ${result.skills.length} skills\n`, colors.cyan);
+    result.skills.forEach(s => {
+      const status = s.valid ? `${colors.green}[OK]${colors.reset}` : `${colors.red}[ERR]${colors.reset}`;
+      const license = s.frontmatter && s.frontmatter.license ? s.frontmatter.license : 'sin licencia';
+      const version = s.frontmatter && s.frontmatter.metadata && s.frontmatter.metadata.version ? `v${s.frontmatter.metadata.version}` : '-';
+      log(`  ${status} ${colors.bold}${s.name}${colors.reset} (${version}, ${license}, ${s.totalLines} líneas)`);
+      if (s.frontmatter && s.frontmatter.description) {
+        log(`       ${colors.gray}${s.frontmatter.description}${colors.reset}`);
+      }
+    });
+    log('');
+    return;
+  }
+
+  log(`❌ Subcomando desconocido para 'skills': ${subAction}. Usa 'validate' o 'list'.`, colors.red);
+  process.exit(1);
+}
+
+// ==========================================
+// Estándar A2A v1.0 Agent Card (AAIF)
+// ==========================================
+function cmdCard(targetDir, subAction = 'validate') {
+  printBanner();
+  const { generateAgentCard, validateAgentCard } = require('../lib/standards/StandardsValidator');
+
+  if (subAction === 'generate' || subAction === 'gen') {
+    try {
+      const card = generateAgentCard(targetDir);
+      const wellKnownDir = path.join(targetDir, '.well-known');
+      ensureDirSync(wellKnownDir);
+      const cardPath = path.join(wellKnownDir, 'agent-card.json');
+      fs.writeFileSync(cardPath, JSON.stringify(card, null, 2) + '\n', 'utf8');
+      log(`\n✅ Agent Card A2A v${card.protocolVersion} generada en: ${colors.bold}${cardPath}${colors.reset}`, colors.green);
+      log(`   Agentes/skills exportados: ${card.skills.length} | Gobernanza: ${card.governance.standard}\n`, colors.gray);
+    } catch (err) {
+      log(`\n❌ Error al generar Agent Card A2A: ${err.message}\n`, colors.red);
+      process.exit(1);
+    }
+    return;
+  }
+
+  if (subAction === 'validate' || subAction === 'val' || subAction === 'check') {
+    const cardPath = path.join(targetDir, '.well-known', 'agent-card.json');
+    log(`\n🔍 Validando Agent Card A2A v1.0 en: ${colors.bold}${cardPath}${colors.reset}\n`, colors.cyan);
+    const result = validateAgentCard(targetDir);
+
+    if (!result.valid) {
+      log(`❌ Se detectaron ${result.errors.length} violaciones en la Agent Card A2A:`, colors.red);
+      result.errors.forEach(e => log(`   - ${e}`, colors.red));
+      process.exit(1);
+    }
+
+    log(`✅ Agent Card A2A v${result.card.protocolVersion} válida: ${result.card.skills.length} capacidades verificadas y sincronizadas con .agents/registry.json.\n`, colors.green);
+    return;
+  }
+
+  log(`❌ Subcomando desconocido para 'card': ${subAction}. Usa 'generate' o 'validate'.`, colors.red);
+  process.exit(1);
+}
+
+// ==========================================
 // Enrutamiento Principal CLI
 // ==========================================
 async function main() {
@@ -1716,6 +1804,8 @@ Comandos:
   create <nombre>        Crea un documento ODD numerado en odd/tasks/
   verify                 Comprueba el estado de odd/tasks/ y specs/ heredadas
   guard [opciones]       Audita rutas sensibles, comandos destructivos y conflictos Git
+  skills [list|validate] Lista o valida skills conforme al estándar Agent Skills (AAIF)
+  card [generate|val]    Genera o valida la Agent Card A2A v1.0 (.well-known/agent-card.json)
   registry [list|val]    Consulta ('list') o valida ('validate') el catálogo de agentes
   handoff [list|val]     Lista ('list') o valida ('validate') traspasos entre agentes
   evidence [list|ver]    Lista ('list') o audita ('verify') comprobantes de ejecución
@@ -1743,8 +1833,11 @@ Opciones de 'init':
 
 Ejemplos:
   agent init                          # Asistente interactivo
-  agent create auth-jwt               # Crea specs/001-auth-jwt/
+  agent create auth-jwt               # Crea odd/tasks/NNN-auth-jwt.md
   agent verify                        # Valida avance de tareas
+  agent skills validate               # Valida skills contra estándar agentskills.io (AAIF)
+  agent card generate                 # Genera .well-known/agent-card.json (A2A v1.0)
+  agent card validate                 # Valida Agent Card A2A v1.0
   agent registry                      # Lista catálogo oficial de agentes
   agent registry validate             # Valida registro contra esquema JSON
   agent handoff validate              # Valida protocolo de handoffs
@@ -1780,6 +1873,20 @@ Ejemplos:
 
   if (command === 'install-skill' || command === 'install') {
     cmdInstallSkill();
+    return;
+  }
+
+  if (command === 'skills') {
+    const subAction = rawArgs[1] || 'validate';
+    const targetDir = rawArgs[2] ? path.resolve(rawArgs[2]) : process.cwd();
+    cmdSkills(targetDir, subAction);
+    return;
+  }
+
+  if (command === 'card' || command === 'agent-card' || command === 'a2a') {
+    const subAction = rawArgs[1] || 'validate';
+    const targetDir = rawArgs[2] ? path.resolve(rawArgs[2]) : process.cwd();
+    cmdCard(targetDir, subAction);
     return;
   }
 

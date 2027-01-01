@@ -8,5 +8,5 @@
   "status": "passed",
   "summary": "Evaluación sintética de enrutamiento y riesgo ODD v5: 10/10 escenarios superados (100%)",
   "log_artifact": ".evals/scenarios/routing-scenarios.json",
-  "timestamp": "2026-11-26T08:48:23.423Z"
+  "timestamp": "2027-01-01T17:23:55.870Z"
 }

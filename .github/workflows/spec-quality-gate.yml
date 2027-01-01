@@ -56,5 +56,11 @@ jobs:
       - name: Validar Sistema de Memoria Persistente de Agentes
         run: node bin/cli.js memory validate
 
+      - name: Validar Estándar Abierto Agent Skills (agentskills.io / AAIF)
+        run: node bin/cli.js skills validate
+
+      - name: Validar Agent Card A2A v1.0 (.well-known/agent-card.json)
+        run: node bin/cli.js card validate
+
       - name: Ejecutar Evaluación Sintética de Enrutamiento y Seguridad (.evals)
         run: node bin/cli.js eval
