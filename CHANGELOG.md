@@ -1,5 +1,13 @@
 # Changelog
 
+## [1.5.0](https://github.com/BeLc3bU/elite-agent-bootstrap/compare/v1.4.0...v1.5.0) (2027-01-01)
+
+
+### Features
+
+* **cli:** integrar comandos skills y card con quality gates en CI/CD ([c8d1ef8](https://github.com/BeLc3bU/elite-agent-bootstrap/commit/c8d1ef8eb12d7249e3b636fdf82570356258b8bd))
+* **standards:** adoptar estándares AAIF Agent Skills y A2A v1.0 Agent Card ([52c1816](https://github.com/BeLc3bU/elite-agent-bootstrap/commit/52c18160b03219d3ab48062eb74b9d7bafee446a))
+
 ## [1.4.0](https://github.com/BeLc3bU/elite-agent-bootstrap/compare/v1.3.1...v1.4.0) (2026-11-26)
 
 

@@ -1,6 +1,6 @@
 {
   "name": "elite-speckit",
-  "version": "1.4.0",
+  "version": "1.5.0",
   "description": "CLI Universal y plantilla maestra para Organic-Driven Development (ODD) y Elite Agent",
   "main": "bin/cli.js",
   "bin": {
