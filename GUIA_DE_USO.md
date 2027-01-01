@@ -134,18 +134,29 @@ node bin/cli.js create carrito-compras
 ```
 *Esto crea `odd/tasks/001-carrito-compras.md` con las secciones canónicas (`## Specs`, `## Tasks`, `## Log`).*
 
-### 2. Comprobar el estado de features ODD y guardrails:
+### 2. Comprobar el estado de features ODD, guardrails y estándares AAIF:
 ```bash
 node bin/cli.js verify
 node bin/cli.js guard --conflicts
+node bin/cli.js skills validate
+node bin/cli.js card generate
+node bin/cli.js card validate
 ```
-*Muestra el porcentaje de tareas completadas en `odd/tasks/` (y `specs/` heredadas) y audita que no existan marcadores de conflicto sin resolver.*
+*Muestra el avance de tareas en `odd/tasks/`, audita conflictos Git, valida las skills contra `agentskills.io` (AAIF) y mantiene `.well-known/agent-card.json` conforme a A2A v1.0.*
+
+### 3. Instalar el sistema globalmente en Antigravity (proyectos existentes y futuros):
+```bash
+npx --yes github:BeLc3bU/elite-agent-bootstrap install-skill
+npx --yes github:BeLc3bU/elite-agent-bootstrap install-skills-pack
+npx --yes github:BeLc3bU/elite-agent-bootstrap install-mcp-pack
+```
+*Configura las skills globales y las directrices ODD/AAIF en `~/.gemini/config/` para que todos tus proyectos cuenten con este flujo.*
 
 ---
 
 ## 🛡️ Las 4 Reglas de Oro (Para ti y para la IA)
 
 1. **100% en Español**: Toda la documentación, mensajes de commit (Conventional Commits), PRs y chats deben ser en español.
-2. **Spec-First**: Prohibido pedir o generar código sin su respectiva `spec.md`, `plan.md` y `tasks.md`.
-3. **Zero Errors**: No se abren Pull Requests ni se integran ramas si fallan las pruebas unitarias, el linter o la compilación de tipos.
-4. **Memoria Continua**: Cada decisión importante queda registrada en `PROJECT_LOG.md` para que el agente nunca olvide por qué se construyó algo de cierta manera.
+2. **ODD Proporcional + RDD**: Tareas pequeñas corren *inline*; tareas grandes se trazan en `odd/tasks/NNN-<feature>.md` y toda entrega cierra con `Risk: item N` o `Risk: none` y evidencia verificable.
+3. **Zero Errors & AAIF Gates**: No se abren Pull Requests si fallan `npm test`, `test:skills`, `test:card`, `test:guards` o los quality gates del CLI.
+4. **Memoria Continua**: Cada decisión arquitectónica queda registrada en `PROJECT_LOG.md` y el conocimiento operativo en `MEMORY.md` / `.agents/memory/`.

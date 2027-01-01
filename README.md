@@ -58,21 +58,30 @@ elite-agent-bootstrap-main/
 │       ├── lessons.md              # Trampas técnicas, errores resueltos y lecciones
 │       ├── context.md              # Contexto operacional estable y tooling
 │       └── archive/                # Registro histórico de memorias retiradas
+├── .well-known/                    # Descubrimiento estándar A2A v1.0 (AAIF)
+│   └── agent-card.json             # Agent Card generada desde .agents/registry.json
 ├── .evidence/                      # Registro inmutable de comprobantes de ejecución
 ├── .evals/                         # Arnés de evaluación sintética de agentes
 │   └── scenarios/                  # Casos de prueba de enrutamiento y guardrails
 ├── lib/
 │   ├── adapters/                   # Capa de decisión desacoplada (Core + Extended)
 │   │   └── DecisionProvider.js     # Motor determinista, rúbrica ODD y Kev/Jev
-│   └── guards/                     # Guardrails deterministas (Gentle Shell v5)
-│       └── GentleGuards.js         # Rutas sensibles, comandos y conflictos Git
+│   ├── guards/                     # Guardrails deterministas (Gentle Shell v5)
+│   │   └── GentleGuards.js         # Rutas sensibles, comandos y conflictos Git
+│   └── standards/                  # Validadores AAIF (Agent Skills y A2A v1.0)
+│       └── StandardsValidator.js   # Parser/validador SKILL.md y Agent Card A2A
 ├── odd/tasks/                      # Documentos canónicos ODD por feature grande
 ├── schemas/                        # Esquemas JSON de validación (Draft-07)
 │   ├── agent.schema.json
+│   ├── agent-card.schema.json      # Esquema A2A v1.0 Agent Card (AAIF)
 │   ├── registry.schema.json
 │   ├── handoff.schema.json
 │   ├── evidence.schema.json
-│   └── memory.schema.json
+│   ├── memory.schema.json
+│   └── skill.schema.json           # Esquema Agent Skills (agentskills.io / AAIF)
+├── tests/                          # Suite unitaria e integración (node --test)
+│   ├── gentle-shell-v5.test.js     # Tests de guardrails, DecisionProvider y CLI ODD
+│   └── aaif-standards.test.js      # Tests de Agent Skills, A2A v1.0 y comandos CLI
 ├── .github/
 │   ├── prompts/                    # Prompts integrados para Copilot Chat / VSCode
 │   │   ├── speckit.constitution.prompt.md
@@ -84,19 +93,25 @@ elite-agent-bootstrap-main/
 │   │   └── speckit.converge.prompt.md
 │   └── workflows/
 │       ├── release-please.yml       # Release automatizada con changelogs en español
-│       └── spec-quality-gate.yml    # Verificación CI/CD de tests, lint, specs y agentes
-├── skills/                         # Habilidades exportables de Antigravity (LLM-first)
+│       └── spec-quality-gate.yml    # Verificación CI/CD de tests, specs, agentes y AAIF
+├── skills/                         # Habilidades portables Agent Skills (agentskills.io)
 │   ├── speckit-odd/SKILL.md        # Orquestación ODD en 7 pasos
-│   └── work-unit-commits/SKILL.md  # Slicing por unidad de trabajo (~400 líneas)
+│   ├── work-unit-commits/SKILL.md  # Slicing por unidad de trabajo (~400 líneas)
+│   ├── find-skills/SKILL.md        # Descubrimiento e instalación en skills.sh
+│   ├── frontend-design/SKILL.md    # Diseño UI profesional libre de clichés
+│   ├── grill-me/SKILL.md           # Interrogatorio arquitectónico previo al código
+│   ├── systematic-debugging/SKILL.md # Depuración científica en 4 fases
+│   └── web-design-guidelines/SKILL.md # Auditoría a11y, UX y Core Web Vitals
 ├── scripts/                        # Wrappers de conveniencia para bin/cli.js
 │   ├── install-odd.bat / .ps1      # Instalador de la skill Antigravity en ~/.gemini/config/
 │   ├── init-project-odd.bat / .ps1 # Inicializador local de proyecto
 │   ├── integrate-speckit.ps1 / .sh # Integrador CLI multiplataforma
 │   └── install.ps1 / .sh           # Instaladores remotos one-liner
 ├── specs/                          # Especificaciones heredadas (compatibilidad)
-├── docs/                           # Guías técnicas de arquitectura y ODD v5
+├── docs/                           # Guías técnicas de arquitectura, ODD v5 y AAIF
+│   ├── aaif-standards-2027.md      # Los 4 pilares AAIF (AGENTS.md, MCP, Skills, A2A) y RDD
 │   ├── gentle-shell-odd-v5.md      # Novedades Gentle Shell v4.6 - v5.0
-│   ├── skill-style-guide.md        # Guía de estilo normativa LLM-first
+│   ├── skill-style-guide.md        # Guía de estilo normativa LLM-first (agentskills.io)
 │   └── kev-decision-guide.md       # Guía de modelos de decisión tipada Kev / Jev
 ├── bin/
 │   └── cli.js                      # CLI Universal sin dependencias externas
@@ -110,14 +125,22 @@ elite-agent-bootstrap-main/
 
 ## 💻 Guía de Uso y Portabilidad
 
-### 1. En Antigravity (Instalación de la Skill en 1 Clic)
-Para configurar cualquier ordenador nuevo con la skill global de Antigravity:
-1. Clona este repositorio en el equipo.
-2. Ejecuta haciendo doble clic en:
-   ```cmd
-   scripts\install-odd.bat
-   ```
-3. La skill `speckit-odd` y las reglas universales en `~/.gemini/config/GEMINI.md` quedarán listas para todas las sesiones.
+### 1. En Antigravity (Instalación Global para Proyectos Existentes y Futuros)
+Puedes configurar Antigravity en cualquier ordenador directamente con `npx` (sin clonar el repositorio):
+```bash
+# Instalar skill maestra speckit-odd y reglas globales (~/.gemini/config/GEMINI.md)
+npx --yes github:BeLc3bU/elite-agent-bootstrap install-skill
+
+# Instalar Starter Pack completo de 6 skills adicionales (work-unit-commits, grill-me, etc.)
+npx --yes github:BeLc3bU/elite-agent-bootstrap install-skills-pack
+
+# (Opcional) Configurar el pack de 5 servidores MCP esenciales sin sobrescribir credenciales
+npx --yes github:BeLc3bU/elite-agent-bootstrap install-mcp-pack
+```
+Si ya clonaste el repositorio en Windows, también puedes ejecutar con doble clic:
+```cmd
+scripts\install-odd.bat
+```
 
 ---
 
@@ -125,7 +148,7 @@ Para configurar cualquier ordenador nuevo con la skill global de Antigravity:
 1. **Copia el contenido** de [`AGENT_BOOTSTRAP.md`](AGENT_BOOTSTRAP.md).
 2. **Pégalo en tu asistente de IA** (Antigravity, Gemini, Claude, Cursor, Copilot).
 3. **Responde a las 4 preguntas de descubrimiento** que te formulará el agente (Objetivo, Stack, Rigor, Integraciones).
-4. El agente generará tu `AGENTS.md`, `GEMINI.md` y creará tu primer documento ODD en `odd/tasks/001-<nombre>.md`.
+4. El agente generará tu `AGENTS.md`, `GEMINI.md`, `.well-known/agent-card.json` y creará tu primer documento ODD en `odd/tasks/001-<nombre>.md`.
 
 ---
 
@@ -136,7 +159,7 @@ Puedes ejecutar el integrador directamente desde GitHub **sin necesidad de desca
 #### A. Mediante `npx` (Sin instalación previa)
 Abre la terminal en la carpeta de tu proyecto y ejecuta:
 ```bash
-npx --yes github:BeLc3bU/elite-agent-bootstrap
+npx --yes github:BeLc3bU/elite-agent-bootstrap init
 ```
 
 #### B. Mediante One-Liner (PowerShell / Bash)
@@ -173,6 +196,10 @@ Puedes invocar los comandos mediante `agent <comando>`, `speckit <comando>` o di
 | `agent verify` | `verify` | Audita y comprueba el avance de documentos ODD (`odd/tasks/`) y `specs/` heredadas |
 | `agent create <nombre>` | `create <nombre>` | Crea un documento ODD canónico (`odd/tasks/NNN-<nombre>.md`) |
 | `agent guard [opciones]` | `guard` | Audita marcadores de conflicto, rutas sensibles, comandos destructivos y superficies |
+| `agent skills validate` | `skills validate` | Valida todas las skills contra el estándar Agent Skills (`agentskills.io` / AAIF) |
+| `agent skills list` | `skills list` | Lista el catálogo de skills con versión, licencia y tamaño en líneas |
+| `agent card generate` | `card generate` | Genera `.well-known/agent-card.json` (A2A v1.0) desde `.agents/registry.json` |
+| `agent card validate` | `card validate` | Valida la Agent Card A2A v1.0 contra su esquema y paridad con el registro |
 | `agent memory list` | `memory list` | Lista el catálogo de memorias activas categorizadas |
 | `agent memory validate` | `memory validate` | Audita la integridad y formato del sistema de memoria persistente |
 | `agent memory search "<q>"` | `memory search "<q>"` | Busca patrones, decisiones o lecciones en el corpus de memoria |
@@ -193,9 +220,24 @@ Puedes invocar los comandos mediante `agent <comando>`, `speckit <comando>` o di
 
 ---
 
+## 🌐 Estándares Abiertos AAIF 2026–2027 y RDD (*Bounded Review*)
+
+El repositorio implementa de forma nativa los **4 pilares de la Agentic AI Foundation (AAIF / Linux Foundation)** junto con el patrón **RDD (*Review-Driven Development* / Bounded Review)**:
+
+| Pilar AAIF | Capa | Artefacto y Validación |
+|---|---|---|
+| **AGENTS.md** | Instrucciones del repositorio | `AGENTS.md`, `GEMINI.md`, `CLAUDE.md` |
+| **MCP** | Agente → Herramientas/Datos | `.agents/mcp/` (`agent install-mcp-pack`) |
+| **Agent Skills** (`agentskills.io`) | Procedimientos portables (+70 arneses) | `skills/`, `schemas/skill.schema.json` (`npm run test:skills`) |
+| **A2A v1.0** (*Agent2Agent*) | Descubrimiento Agente → Agente | `.well-known/agent-card.json`, `schemas/agent-card.schema.json` (`npm run test:card`) |
+
+Consulta la especificación completa en [`docs/aaif-standards-2027.md`](docs/aaif-standards-2027.md).
+
+---
+
 ## 🧠 Persistent Agent Memory (Memoria Persistente de Agentes)
 
-Elite Agent Bootstrap v2 incorpora un sistema nativo de memoria persistente inspirado conceptualmente en agentes avanzados (Claude Code, Antigravity) para retener conocimiento operativo, patrones de solución y lecciones aprendidas entre sesiones de trabajo sin saturar la ventana de contexto.
+Elite Agent Bootstrap v2 incorpora un sistema nativo de memoria persistente inspirado conceptualmente en agentes avanzados (Claude Code, Antigravity, Engram) para retener conocimiento operativo, patrones de solución y lecciones aprendidas entre sesiones de trabajo sin saturar la ventana de contexto.
 
 ### 🏛️ Jerarquía de Precedencia Normativa
 Ante cualquier discrepancia, la jerarquía de gobierno es estricta:
@@ -222,12 +264,13 @@ $$\text{Constitución} > \text{Especificaciones (specs/)} > \text{Reglas (AGENTS
 
 ## 🛡️ Guardrails de Calidad (Innegociables)
 
-1. **Zero Errors Policy**: Prohibido abrir PRs si fallan tests, linter o compilación de tipos.
-2. **Evidencia Visual**: Obligatorio adjuntar capturas de pantalla o grabaciones en PRs con cambios de UI.
-3. **Releases en Español**: Integración con `release-please` para generar versiones semánticas y notas de release en español.
-4. **Memoria de Decisiones**: Registro automático en `PROJECT_LOG.md` de decisiones arquitectónicas y progreso.
-5. **Decisiones Tipadas**: Uso de Kev / Jev (`/v1/systemone`) para clasificaciones y scoring atómico a coste cero.
-6. **Memoria Persistente Validada**: `agent memory validate` (o `speckit memory validate`) debe pasar en verde en cada ciclo de CI/CD.
+1. **Zero Errors Policy**: Prohibido abrir PRs si fallan tests (`npm test`), linter o compilación de tipos.
+2. **Estándares AAIF Validados**: `agent skills validate` (`npm run test:skills`) y `agent card validate` (`npm run test:card`) deben pasar en verde en CI/CD.
+3. **Evidencia Visual y RDD (*Bounded Review*)**: Obligatorio adjuntar capturas/evidencia verificable y cerrar cada entrega con `Risk: item N` o `Risk: none`.
+4. **Releases en Español**: Integración con `release-please` para generar versiones semánticas y notas de release en español.
+5. **Memoria de Decisiones**: Registro automático en `PROJECT_LOG.md` de decisiones arquitectónicas y progreso.
+6. **Decisiones Tipadas**: Uso de Kev / Jev (`/v1/systemone`) para clasificaciones y scoring atómico a coste cero.
+7. **Memoria Persistente Validada**: `agent memory validate` (o `speckit memory validate`) debe pasar en verde en cada ciclo de CI/CD.
 
 ---
 

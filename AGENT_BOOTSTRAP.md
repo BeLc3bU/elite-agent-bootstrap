@@ -41,40 +41,41 @@ Analiza el entorno y hazle al usuario las siguientes 4 preguntas clave:
 3. **¿Qué nivel de rigor y arquitectura necesitas?** (MVP Rápido, Clean Architecture, Enterprise TDD, Microservicios).
 4. **¿Requieres agentes o integraciones especializadas?** (Context7 MCP para documentación en tiempo real, Kev/Jev para decisiones tipadas, SEO, etc.).
 
-#### Paso 1.2: Inicialización de la Gobernanza ODD (Gentle Shell v5)
+#### Paso 1.2: Inicialización de la Gobernanza ODD (Gentle Shell v5) y AAIF 2026–2027
 Genera:
 - `odd/tasks/`: Carpeta canónica para documentos de características grandes (`NNN-<feature>.md`).
 - `.agents/registry.json`: Registro formal y tipado de agentes, permisos y roles según `schemas/registry.schema.json`.
+- `.well-known/agent-card.json`: Tarjeta de descubrimiento **A2A v1.0** generada con `agent card generate` conforme a `schemas/agent-card.schema.json`.
 - `MEMORY.md` y `.agents/memory/`: Memoria persistente del repositorio estructurada por capas (`decisions`, `patterns`, `lessons`, `context`) con divulgación progresiva.
 - `AGENTS.md`: Mapa de comandos, subagentes y guardrails (máximo 500 líneas).
 - `.cursorrules` / `GEMINI.md` / `CLAUDE.md`: Reglas específicas para el editor.
 
 > 🛡️ **Regla de Autoridad (Agent ≠ Authority)**: Ningún agente puede auto-aprobar su propio código ni realizar merges directos. La autoridad de seguridad reside en las políticas y la validación humana.
 
-#### Paso 1.3: Guía del Ciclo ODD en 7 Pasos
+#### Paso 1.3: Guía del Ciclo ODD en 7 Pasos + RDD (*Bounded Review*)
 Guía al usuario a través del protocolo ODD (`Gentle Shell v5`):
 1. **Authorize & Explore**: Mantener read-only si no hay cambio autorizado; leer en 1 batch acotado (≤3 llamadas / ~10k tokens).
 2. **Resolve & Classify**: Resolver dudas reales y clasificar como `small` (inline) o `large` (*resume test*).
 3. **Track (`odd/tasks/NNN-<feature>.md`)**: Para tareas grandes, registrar cabecera, `## Specs` verbatim, `## Tasks` y `## Log`.
 4. **Implement & Verify**: TDD aplicable (`RED -> GREEN -> TRIANGULATE -> REFACTOR`), `## Allowed edit surfaces` en delegaciones, *work-unit commits* (~400 líneas) y línea `Risk: item N` o `Risk: none`.
-5. **Close**: Ejecutar `npm test`, `agent verify`, `agent guard --conflicts`, `agent registry validate`, `agent eval` y `agent memory validate`.
+5. **Close (RDD / Bounded Review)**: Ejecutar `npm test`, `agent verify`, `agent guard --conflicts`, `agent skills validate`, `agent card validate`, `agent registry validate`, `agent eval` y `agent memory validate`.
 
 ---
 
 ### 🔄 MODO 2: Proyecto Existente (Brownfield - Retrofit e Integración)
 
-Si el repositorio ya cuenta con código o el usuario pide integrar Spec-Kit en un proyecto existente:
+Si el repositorio ya cuenta con código o el usuario pide integrar Elite Agent Bootstrap en un proyecto existente:
 
 #### Paso 2.1: Análisis del Repositorio Existente
 1. Escanea los archivos de configuración (`package.json`, `pyproject.toml`, `Cargo.toml`, `go.mod`, etc.).
 2. Identifica comandos de desarrollo, build, lint y tests existentes.
 3. Identifica la estructura de directorios actual (`src/`, `lib/`, `app/`, `tests/`, etc.).
 
-#### Paso 2.2: Inyección de Spec-Kit
+#### Paso 2.2: Inyección Segura (*Zero-Overwrite*)
 1. Si tienes acceso a terminal, ejecuta o sugiere ejecutar el integrador:
    - **Vía `npx` (Directo desde GitHub, sin clonar)**:
      ```bash
-     npx --yes github:BeLc3bU/elite-agent-bootstrap
+     npx --yes github:BeLc3bU/elite-agent-bootstrap init
      ```
    - **En Windows (PowerShell / One-Liner)**:
      ```powershell
@@ -84,46 +85,50 @@ Si el repositorio ya cuenta con código o el usuario pide integrar Spec-Kit en u
      ```bash
      curl -fsSL https://raw.githubusercontent.com/BeLc3bU/elite-agent-bootstrap/main/scripts/install.sh | bash
      ```
-   - **Para Antigravity (Instalador Universal de Skill en 1 clic)**:
-     ```cmd
-     scripts\install-odd.bat
+   - **Para Antigravity (Skills globales en proyectos existentes y futuros)**:
+     ```bash
+     npx --yes github:BeLc3bU/elite-agent-bootstrap install-skill
+     npx --yes github:BeLc3bU/elite-agent-bootstrap install-skills-pack
      ```
 2. El instalador aplica **Zero-Overwrite**: no sobreescribe `README.md` ni `AGENTS.md` existentes, genera `SPECKIT_GUIDE.md` y añade directrices no destructivas en logs y reglas.
-3. Genera la primera especificación en `specs/` para la siguiente tarea o refactorización que el usuario desee realizar.
+3. Crea el primer documento ODD en `odd/tasks/001-<feature>.md` (vía `agent create <feature>`) para la siguiente tarea grande que el usuario desee abordar.
 
 ---
 
-## 🛠️ Catálogo de Comandos Spec-Kit Reconocidos
+## 🛠️ Catálogo de Comandos ODD / Spec-Kit Reconocidos
 
 | Comando | Acción Principal | Artefacto Generado / Modificado |
 |---|---|---|
-| `/speckit.constitution` | Crea o actualiza principios inmutables | `.specify/memory/constitution.md` |
-| `/speckit.specify` | Inicia una nueva especificación de feature | `specs/XXX-feature/spec.md` |
-| `/speckit.clarify` | Audita y resuelve dudas o casos límite | `specs/XXX-feature/clarify.md` |
-| `/speckit.plan` | Genera arquitectura y diseño técnico | `specs/XXX-feature/plan.md` |
-| `/speckit.tasks` | Desglosa la lista ejecutable de tareas atómicas | `specs/XXX-feature/tasks.md` |
-| `/speckit.implement` | Escribe el código pasando tests con TDD | Código en `src/` y tests |
-| `/speckit.converge` | Ejecuta suite de calidad, sincroniza logs y PR | `PROJECT_LOG.md`, checklist y PR |
+| `/speckit.constitution` | Crea o actualiza principios inmutables | `AGENTS.md` / `GEMINI.md` |
+| `/speckit.specify` | Inicia un documento ODD de feature grande | `odd/tasks/NNN-feature.md` |
+| `/speckit.clarify` | Audita y resuelve dudas o casos límite (`grill-me`) | `## Specs` / decisiones |
+| `/speckit.plan` | Genera arquitectura y diseño técnico | `odd/tasks/NNN-feature.md` / `PROJECT_LOG.md` |
+| `/speckit.tasks` | Desglosa la lista ejecutable de tareas atómicas | `## Tasks` en `odd/tasks/NNN-feature.md` |
+| `/speckit.implement` | Escribe el código pasando tests con TDD | Código en `src/` y `tests/` |
+| `/speckit.converge` | Ejecuta suite de calidad (ODD + AAIF), sincroniza logs y PR | `PROJECT_LOG.md`, `.evidence/` y PR |
 
 ---
 
-## 🏗️ Estructura de Artefactos ODD (Estándar Gentle Shell v5)
+## 🏗️ Estructura de Artefactos ODD + AAIF 2026–2027
 ```
 mi-proyecto/
 ├── .agents/                          # Gobernanza y Registro Tipado de Agentes
 │   ├── registry.json                 # Catálogo formal de agentes, roles y permisos
 │   ├── handoffs/                     # Protocolo formal de traspaso de tareas
 │   └── memory/                       # Memoria persistente modular
+├── .well-known/
+│   └── agent-card.json               # Agent Card A2A v1.0 (AAIF)
 ├── .evidence/                        # Registro inmutable de comprobantes de ejecución
 ├── .evals/                           # Arnés de evaluación sintética de agentes
 │   └── scenarios/                    # Casos de prueba de enrutamiento y alto riesgo
 ├── lib/
 │   ├── adapters/DecisionProvider.js  # Motor determinista + rúbrica ODD + Kev/Jev
-│   └── guards/GentleGuards.js        # Rutas sensibles, comandos destructivos y conflictos
+│   ├── guards/GentleGuards.js        # Rutas sensibles, comandos destructivos y conflictos
+│   └── standards/StandardsValidator.js # Validador Agent Skills (agentskills.io) y A2A v1.0
 ├── odd/tasks/                        # Documentos canónicos ODD por feature grande
-├── schemas/                          # Esquemas JSON de validación
-├── skills/                           # Habilidades de agente (speckit-odd, work-unit-commits...)
-├── docs/                             # Guías técnicas (gentle-shell-odd-v5.md, skill-style-guide.md)
+├── schemas/                          # Esquemas JSON (agent, registry, skill, agent-card...)
+├── skills/                           # Habilidades portables Agent Skills (agentskills.io)
+├── docs/                             # Guías (aaif-standards-2027.md, gentle-shell-odd-v5.md...)
 ├── PROJECT_LOG.md                    # Registro de Decisiones de Arquitectura (ADRs)
 ├── AGENTS.md                         # Arnés de control de agentes (máx. 500 líneas)
 ├── bin/cli.js                        # CLI Universal sin dependencias
