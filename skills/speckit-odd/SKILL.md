@@ -2,9 +2,10 @@
 name: speckit-odd
 description: "Trigger: /odd, /specify, /plan, /tasks, /implement, /converge, odd/tasks, desarrollo ODD. Orquesta el protocolo Organic-Driven Development (ODD) de Gentle Shell v5, gobernanza (.agents/registry.json), traspasos, evidencias y guardrails."
 license: MIT
+compatibility: "Agentes compatibles con Agent Skills (agentskills.io / AAIF) y repositorios ODD/RDD con Node.js >= 16."
 metadata:
   author: BeLc3bU
-  version: "2.0"
+  version: "2.1"
 ---
 
 ## Activation Contract

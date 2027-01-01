@@ -1,6 +1,11 @@
 ---
 name: find-skills
-description: "Busca e instala skills del ecosistema abierto de skills.sh cuando necesitas una capacidad nueva en el agente."
+description: "Trigger: buscar skill, instalar skill, skills.sh, nueva capacidad. Busca e instala skills del ecosistema abierto de skills.sh cuando necesitas una capacidad nueva en el agente."
+license: MIT
+compatibility: "Agentes compatibles con Agent Skills (agentskills.io / AAIF): Antigravity, Claude Code, Codex, Cursor, OpenCode, Gemini CLI."
+metadata:
+  author: vercel-labs-adapted
+  version: "1.1"
 ---
 
 # 🔍 Skill: Find Skills (Vercel Labs - skills.sh)

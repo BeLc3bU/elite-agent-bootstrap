@@ -2,9 +2,10 @@
 name: work-unit-commits
 description: "Trigger: work-unit commits, dividir commits, chained PR, tamaño de PR, ~400 líneas, tests con código. Planifica commits y entregas como unidades de trabajo coherentes y revisables."
 license: Apache-2.0
+compatibility: "Agentes compatibles con Agent Skills (agentskills.io / AAIF) y repositorios Git bajo flujo ODD/RDD."
 metadata:
   author: gentleman-programming-adapted
-  version: "1.0"
+  version: "1.1"
 ---
 
 ## Activation Contract

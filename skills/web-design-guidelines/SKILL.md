@@ -1,6 +1,11 @@
 ---
 name: web-design-guidelines
-description: "Revisa la interfaz y detecta problemas de accesibilidad (a11y), UX, espaciado, tipografía y cumplimiento de directrices web modernas."
+description: "Trigger: accesibilidad, a11y, WCAG, auditoría UI, UX, Core Web Vitals. Revisa la interfaz y detecta problemas de accesibilidad (a11y), UX, espaciado, tipografía y cumplimiento de directrices web modernas."
+license: MIT
+compatibility: "Agentes compatibles con Agent Skills (agentskills.io / AAIF): Antigravity, Claude Code, Codex, Cursor, OpenCode, Gemini CLI."
+metadata:
+  author: vercel-labs-adapted
+  version: "1.1"
 ---
 
 # 📐 Skill: Web Design Guidelines (Vercel Labs - skills.sh)

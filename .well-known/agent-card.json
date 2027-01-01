@@ -1,0 +1,196 @@
+{
+  "name": "elite-agent-bootstrap",
+  "description": "Registro oficial y catálogo de gobernanza de agentes de IA para Elite Agent Bootstrap v2 + ODD (Gentle Shell v5)",
+  "version": "1.4.0",
+  "protocolVersion": "1.0",
+  "url": "https://github.com/BeLc3bU/elite-agent-bootstrap",
+  "documentationUrl": "https://github.com/BeLc3bU/elite-agent-bootstrap/blob/main/docs/aaif-standards-2027.md",
+  "provider": {
+    "organization": "BeLc3bU",
+    "url": "https://github.com/BeLc3bU/elite-agent-bootstrap"
+  },
+  "capabilities": {
+    "streaming": false,
+    "pushNotifications": false,
+    "stateTransitionHistory": true,
+    "extendedAgentCard": false
+  },
+  "supportedInterfaces": [
+    {
+      "url": "https://github.com/BeLc3bU/elite-agent-bootstrap/a2a",
+      "protocolBinding": "JSONRPC",
+      "protocolVersion": "1.0"
+    }
+  ],
+  "defaultInputModes": [
+    "text/plain",
+    "application/json"
+  ],
+  "defaultOutputModes": [
+    "text/plain",
+    "application/json",
+    "text/markdown"
+  ],
+  "skills": [
+    {
+      "id": "orchestrator",
+      "name": "Orquestador Principal",
+      "description": "Coordina el flujo de trabajo ODD, asigna tareas entre agentes y gestiona el estado global y memoria del proyecto.",
+      "tags": [
+        "orchestrator",
+        "routing",
+        "state-management",
+        "task-dispatching",
+        "phase-coordination",
+        "risk:medium"
+      ],
+      "inputModes": [
+        "text/plain",
+        "application/json"
+      ],
+      "outputModes": [
+        "text/plain",
+        "application/json",
+        "text/markdown"
+      ]
+    },
+    {
+      "id": "spec-agent",
+      "name": "Especialista en Especificaciones (SpecAgent)",
+      "description": "Redacta, audita y mantiene especificaciones funcionales (spec.md), planes técnicos (plan.md), listas de tareas (tasks.md) y decisiones operativas.",
+      "tags": [
+        "spec-agent",
+        "requirements-analysis",
+        "bdd-specifications",
+        "architecture-planning",
+        "task-breakdown",
+        "risk:low"
+      ],
+      "inputModes": [
+        "text/plain",
+        "application/json"
+      ],
+      "outputModes": [
+        "text/plain",
+        "application/json",
+        "text/markdown"
+      ]
+    },
+    {
+      "id": "implementer",
+      "name": "Ingeniero de Implementación (Implementer)",
+      "description": "Desarrolla código de producción guiado por tareas específicas en tasks.md siguiendo metodología TDD y registra patrones y lecciones de código.",
+      "tags": [
+        "implementer",
+        "code-generation",
+        "refactoring",
+        "tdd-cycle",
+        "dependency-wiring",
+        "risk:medium"
+      ],
+      "inputModes": [
+        "text/plain",
+        "application/json"
+      ],
+      "outputModes": [
+        "text/plain",
+        "application/json",
+        "text/markdown"
+      ]
+    },
+    {
+      "id": "tester",
+      "name": "Ingeniero de Pruebas y QA (TestingAgent)",
+      "description": "Diseña y ejecuta pruebas unitarias, de integración y end-to-end, asegurando la cobertura y el ciclo RED-GREEN, y persiste lecciones de testing.",
+      "tags": [
+        "tester",
+        "unit-testing",
+        "integration-testing",
+        "test-coverage",
+        "regression-testing",
+        "risk:low"
+      ],
+      "inputModes": [
+        "text/plain",
+        "application/json"
+      ],
+      "outputModes": [
+        "text/plain",
+        "application/json",
+        "text/markdown"
+      ]
+    },
+    {
+      "id": "security-agent",
+      "name": "Auditor de Seguridad y Políticas (SecurityAgent)",
+      "description": "Audita el código contra vulnerabilidades OWASP para agentes, inyección de prompts, exposición de secretos y licencias, registrando lecciones de seguridad.",
+      "tags": [
+        "security-agent",
+        "owasp-audit",
+        "secret-scanning",
+        "dependency-vulnerability-check",
+        "least-privilege-audit",
+        "risk:low"
+      ],
+      "inputModes": [
+        "text/plain",
+        "application/json"
+      ],
+      "outputModes": [
+        "text/plain",
+        "application/json",
+        "text/markdown"
+      ]
+    },
+    {
+      "id": "reviewer",
+      "name": "Revisor Técnico y Puerta de Calidad (ReviewerAgent)",
+      "description": "Evalúa de forma independiente las soluciones generadas contra la especificación y criterios de aceptación, validando promociones de memoria.",
+      "tags": [
+        "reviewer",
+        "code-review",
+        "acceptance-criteria-verification",
+        "compliance-check",
+        "memory-read",
+        "risk:medium"
+      ],
+      "inputModes": [
+        "text/plain",
+        "application/json"
+      ],
+      "outputModes": [
+        "text/plain",
+        "application/json",
+        "text/markdown"
+      ]
+    },
+    {
+      "id": "optimization-agent",
+      "name": "Especialista en Optimización y Rendimiento (OptimizationAgent)",
+      "description": "Analiza el tamaño de los artefactos de compilación, latencias, cuellos de botella y eficiencia de memoria, registrando patrones de optimización.",
+      "tags": [
+        "optimization-agent",
+        "bundle-analysis",
+        "performance-profiling",
+        "memory-leak-detection",
+        "memory-read",
+        "risk:low"
+      ],
+      "inputModes": [
+        "text/plain",
+        "application/json"
+      ],
+      "outputModes": [
+        "text/plain",
+        "application/json",
+        "text/markdown"
+      ]
+    }
+  ],
+  "governance": {
+    "standard": "ODD Gentle Shell v5 + RDD (Bounded Review) + AAIF",
+    "source": "AGENTS.md",
+    "humanApprovalRequiredForMerge": true,
+    "boundedReview": true
+  }
+}

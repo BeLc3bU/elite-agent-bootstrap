@@ -1,0 +1,51 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "https://raw.githubusercontent.com/BeLc3bU/elite-agent-bootstrap/main/schemas/skill.schema.json",
+  "title": "Agent Skill Frontmatter Schema (agentskills.io / AAIF)",
+  "description": "Esquema formal de validación para el frontmatter YAML de archivos SKILL.md conforme al estándar abierto Agent Skills (agentskills.io) bajo la Agentic AI Foundation (Linux Foundation).",
+  "type": "object",
+  "required": [
+    "name",
+    "description"
+  ],
+  "additionalProperties": false,
+  "properties": {
+    "name": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 64,
+      "pattern": "^[a-z0-9]+(-[a-z0-9]+)*$",
+      "description": "Identificador en kebab-case (1-64 caracteres). Debe coincidir exactamente con el nombre del directorio padre."
+    },
+    "description": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 1024,
+      "description": "Descripción concisa en una sola línea indicando qué hace la skill y cuándo activarla (triggers)."
+    },
+    "license": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 128,
+      "description": "Identificador SPDX de licencia o referencia al archivo de licencia incluido."
+    },
+    "compatibility": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 500,
+      "description": "Requisitos de entorno, productos compatibles, dependencias o acceso a red (máx. 500 caracteres)."
+    },
+    "allowed-tools": {
+      "type": "string",
+      "minLength": 1,
+      "description": "Lista separada por espacios de herramientas preaprobadas que la skill puede invocar."
+    },
+    "metadata": {
+      "type": "object",
+      "description": "Mapa arbitrario clave-valor (string -> string) para metadatos adicionales como author y version.",
+      "additionalProperties": {
+        "type": "string"
+      }
+    }
+  }
+}

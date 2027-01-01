@@ -1,6 +1,11 @@
 ---
 name: grill-me
-description: "Te hace preguntas implacables sobre tu plan o diseño hasta cubrir todos los casos límite y dependencias antes de implementar."
+description: "Trigger: /grill-me, revisar plan, casos límite, interrogar diseño. Te hace preguntas implacables sobre tu plan o diseño hasta cubrir todos los casos límite y dependencias antes de implementar."
+license: MIT
+compatibility: "Agentes compatibles con Agent Skills (agentskills.io / AAIF): Antigravity, Claude Code, Codex, Cursor, OpenCode, Gemini CLI."
+metadata:
+  author: matt-pocock-adapted
+  version: "1.1"
 ---
 
 # 🥩 Skill: Grill Me (Matt Pocock - skills.sh)

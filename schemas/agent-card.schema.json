@@ -1,0 +1,135 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "https://raw.githubusercontent.com/BeLc3bU/elite-agent-bootstrap/main/schemas/agent-card.schema.json",
+  "title": "A2A v1.0 Agent Card Schema (AAIF)",
+  "description": "Esquema formal de validación para el documento de descubrimiento Agent Card (/.well-known/agent-card.json) conforme al protocolo Agent2Agent (A2A) v1.0 de la Agentic AI Foundation (Linux Foundation).",
+  "type": "object",
+  "required": [
+    "name",
+    "description",
+    "version",
+    "protocolVersion",
+    "url",
+    "capabilities",
+    "defaultInputModes",
+    "defaultOutputModes",
+    "skills"
+  ],
+  "properties": {
+    "name": {
+      "type": "string",
+      "minLength": 1,
+      "description": "Nombre legible del agente o sistema de agentes expuesto."
+    },
+    "description": {
+      "type": "string",
+      "minLength": 1,
+      "description": "Descripción clara del propósito, alcance y gobernanza del agente."
+    },
+    "version": {
+      "type": "string",
+      "minLength": 1,
+      "description": "Versión semántica del agente o plantilla publicada."
+    },
+    "protocolVersion": {
+      "type": "string",
+      "pattern": "^1\\.0(\\.[0-9]+)?$",
+      "description": "Versión del protocolo A2A soportada (estándar estable 1.0)."
+    },
+    "url": {
+      "type": "string",
+      "format": "uri",
+      "pattern": "^https?://",
+      "description": "URL base o punto de referencia canónico del agente."
+    },
+    "documentationUrl": {
+      "type": "string",
+      "format": "uri",
+      "pattern": "^https?://"
+    },
+    "provider": {
+      "type": "object",
+      "required": ["organization"],
+      "properties": {
+        "organization": { "type": "string", "minLength": 1 },
+        "url": { "type": "string", "pattern": "^https?://" }
+      }
+    },
+    "capabilities": {
+      "type": "object",
+      "properties": {
+        "streaming": { "type": "boolean" },
+        "pushNotifications": { "type": "boolean" },
+        "stateTransitionHistory": { "type": "boolean" },
+        "extendedAgentCard": { "type": "boolean" }
+      }
+    },
+    "supportedInterfaces": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["url", "protocolBinding", "protocolVersion"],
+        "properties": {
+          "url": { "type": "string", "pattern": "^https?://" },
+          "protocolBinding": {
+            "type": "string",
+            "enum": ["JSONRPC", "GRPC", "HTTP+JSON"]
+          },
+          "protocolVersion": {
+            "type": "string",
+            "pattern": "^1\\.0(\\.[0-9]+)?$"
+          }
+        }
+      }
+    },
+    "defaultInputModes": {
+      "type": "array",
+      "minItems": 1,
+      "items": { "type": "string", "minLength": 1 }
+    },
+    "defaultOutputModes": {
+      "type": "array",
+      "minItems": 1,
+      "items": { "type": "string", "minLength": 1 }
+    },
+    "skills": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "required": ["id", "name", "description", "tags"],
+        "properties": {
+          "id": {
+            "type": "string",
+            "pattern": "^[a-z0-9]+(-[a-z0-9]+)*$"
+          },
+          "name": { "type": "string", "minLength": 1 },
+          "description": { "type": "string", "minLength": 1 },
+          "tags": {
+            "type": "array",
+            "minItems": 1,
+            "items": { "type": "string", "minLength": 1 }
+          },
+          "inputModes": {
+            "type": "array",
+            "items": { "type": "string" }
+          },
+          "outputModes": {
+            "type": "array",
+            "items": { "type": "string" }
+          }
+        }
+      }
+    },
+    "governance": {
+      "type": "object",
+      "description": "Extensión de gobernanza ODD / RDD (Agent ≠ Authority).",
+      "properties": {
+        "standard": { "type": "string" },
+        "source": { "type": "string" },
+        "humanApprovalRequiredForMerge": { "type": "boolean" },
+        "boundedReview": { "type": "boolean" }
+      }
+    }
+  }
+}

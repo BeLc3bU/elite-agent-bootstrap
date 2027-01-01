@@ -1,6 +1,11 @@
 ---
 name: systematic-debugging
-description: "Depura con método estricto en 4 fases (reproducir, aislar, formular hipótesis y verificar con tests) antes de intentar cualquier arreglo."
+description: "Trigger: debug, depurar, error, bug, fallo de test, causa raíz. Depura con método estricto en 4 fases (reproducir, aislar, formular hipótesis y verificar con tests) antes de intentar cualquier arreglo."
+license: MIT
+compatibility: "Agentes compatibles con Agent Skills (agentskills.io / AAIF): Antigravity, Claude Code, Codex, Cursor, OpenCode, Gemini CLI."
+metadata:
+  author: obra-adapted
+  version: "1.1"
 ---
 
 # 🔬 Skill: Systematic Debugging (Jesse Vincent / obra - skills.sh)

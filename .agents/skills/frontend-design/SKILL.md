@@ -1,6 +1,11 @@
 ---
 name: frontend-design
-description: "Crea interfaces de usuario con diseño cuidado, profesional, estética distintiva y patrones de producción libres de clichés genéricos."
+description: "Trigger: diseño frontend, interfaz, UI, componentes visuales, diseño web. Crea interfaces de usuario con diseño cuidado, profesional, estética distintiva y patrones de producción libres de clichés genéricos."
+license: MIT
+compatibility: "Agentes compatibles con Agent Skills (agentskills.io / AAIF): Antigravity, Claude Code, Codex, Cursor, OpenCode, Gemini CLI."
+metadata:
+  author: anthropic-adapted
+  version: "1.1"
 ---
 
 # 🎨 Skill: Frontend Design (Anthropic - skills.sh)
