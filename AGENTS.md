@@ -13,6 +13,8 @@ Este repositorio es el estándar de ingeniería y gobernanza para **Organic-Driv
 | `agent verify` (o `verify`) | Verificar documentos ODD en `odd/tasks/` y specs heredadas |
 | `agent create <nombre>` (o `create`) | Crear un documento ODD numerado en `odd/tasks/NNN-<nombre>.md` |
 | `agent guard [opciones]` | Auditar rutas sensibles, comandos destructivos, superficies y conflictos Git |
+| `agent skills validate` (o `skills list`) | Validar o listar skills conforme al estándar abierto Agent Skills (`agentskills.io` / AAIF) |
+| `agent card generate` (o `card validate`) | Generar o validar la Agent Card A2A v1.0 (`.well-known/agent-card.json`) |
 | `agent memory list` (o `memory list`) | Listar el catálogo de memorias activas categorizadas |
 | `agent memory validate` | Auditar la integridad del sistema de memoria persistente |
 | `agent memory search "<query>"` | Buscar patrones, decisiones o lecciones en la memoria |
@@ -30,6 +32,8 @@ Este repositorio es el estándar de ingeniería y gobernanza para **Organic-Driv
 | `agent version` | Mostrar la versión del framework |
 | `npm test` | Suite de pruebas unitarias e integración (`node --test tests/*.test.js`) |
 | `npm run test:guards` | Auditoría determinista de marcadores de conflicto y guardrails |
+| `npm run test:skills` | Validación de skills contra el estándar Agent Skills (`agentskills.io` / AAIF) |
+| `npm run test:card` | Validación de `.well-known/agent-card.json` contra A2A v1.0 (AAIF) |
 | `npm run test:verify` | Ejecución automatizada de la suite de validación de docs ODD / specs |
 | `npm run test:memory` | Validación automatizada del sistema de memoria persistente |
 | `npm run test:evals` | Ejecución automatizada del arnés de evaluación sintética |
@@ -42,13 +46,14 @@ Este repositorio es el estándar de ingeniería y gobernanza para **Organic-Driv
 - **Memorias Especializadas Modulares**: `.agents/memory/` (`decisions.md`, `patterns.md`, `lessons.md`, `context.md`, `archive/`)
 - **Protocolo de Memoria Antigravity**: `.agents/rules/memory-protocol.md`
 - **Catálogo de Agentes y Gobernanza**: `.agents/registry.json`
+- **Agent Card A2A v1.0 (AAIF)**: `.well-known/agent-card.json`
 - **Protocolo de Traspasos (Handoffs)**: `.agents/handoffs/`
 - **Registro de Evidencias Reproducibles**: `.evidence/`
 - **Arnés de Evaluación Sintética**: `.evals/`
-- **Capa de Decisión y Guardrails**: `lib/adapters/DecisionProvider.js`, `lib/guards/GentleGuards.js`
-- **Esquemas JSON de Validación**: `schemas/agent.schema.json`, `schemas/registry.schema.json`, `schemas/handoff.schema.json`, `schemas/evidence.schema.json`, `schemas/memory.schema.json`
+- **Capa de Decisión, Guardrails y Estándares**: `lib/adapters/DecisionProvider.js`, `lib/guards/GentleGuards.js`, `lib/standards/StandardsValidator.js`
+- **Esquemas JSON de Validación**: `schemas/agent.schema.json`, `schemas/registry.schema.json`, `schemas/handoff.schema.json`, `schemas/evidence.schema.json`, `schemas/memory.schema.json`, `schemas/skill.schema.json`, `schemas/agent-card.schema.json`
 - **Documentos ODD Canónicos**: `odd/tasks/<feature>.md`
-- **Guías Técnicas ODD v5**: `docs/gentle-shell-odd-v5.md`, `docs/skill-style-guide.md`
+- **Guías Técnicas ODD v5 y AAIF**: `docs/gentle-shell-odd-v5.md`, `docs/skill-style-guide.md`, `docs/aaif-standards-2027.md`
 - **Skills Exportables**: `skills/speckit-odd/SKILL.md`, `skills/work-unit-commits/SKILL.md`
 - **CLI Universal**: `bin/cli.js`
 - **Memoria de Decisiones y ADRs**: `PROJECT_LOG.md`

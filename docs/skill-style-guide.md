@@ -22,13 +22,14 @@ Orden de secciones en `SKILL.md`:
 5. `Output Contract`
 6. `References`
 
-## Frontmatter YAML
+## Frontmatter YAML (Estándar `agentskills.io` / AAIF)
 
 ```yaml
 ---
 name: {kebab-case-skill-name}
 description: "Trigger: {frases de activación}. {Qué hace la skill}."
 license: MIT
+compatibility: "Agentes compatibles con Agent Skills (agentskills.io / AAIF)."
 metadata:
   author: BeLc3bU
   version: "1.0"
@@ -36,8 +37,11 @@ metadata:
 ```
 
 Reglas:
-- `description` debe ocupar una sola línea física, ir entrecomillada y poner los *triggers* al principio.
-- No añadir una sección separada `Keywords`.
-- Mantener `SKILL.md` conciso (objetivo 180–450 tokens; máximo recomendado 700; límite duro 1000).
+- `name` debe usar `kebab-case` (1–64 caracteres) y coincidir exactamente con el nombre del directorio padre.
+- `description` debe ocupar una sola línea física (máx. 1024 caracteres), ir entrecomillada y poner los *triggers* al principio.
+- Campos opcionales portables admitidos por `agentskills.io`: `license`, `compatibility` (máx. 500 caracteres), `metadata` (mapa string→string) y `allowed-tools` (lista separada por espacios).
+- No añadir una sección separada `Keywords` ni propiedades frontmatter propietarias no estándar.
+- Mantener `SKILL.md` conciso (objetivo 180–450 tokens; límite duro 500 líneas según especificación AAIF).
 - Preferir tablas compactas para *Decision Gates* y listas imperativas frente a prosa extensa.
 - Mover ejemplos largos o esquemas a `assets/` o `references/`.
+- Validar siempre con `agent skills validate` (`npm run test:skills`).

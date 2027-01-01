@@ -131,6 +131,16 @@ Este archivo actúa como la memoria a largo plazo del proyecto, documentando la 
   5. Actualizar `.agents/registry.json` (`v2.4.0`), `AGENTS.md`, `GEMINI.md`, `CLAUDE.md`, `.cursorrules`, `README.md`, `AGENT_BOOTSTRAP.md`, `GUIA_DE_USO.md` y `.github/workflows/spec-quality-gate.yml`.
 - **Consecuencias**: Repositorio 100% coherente con Gentle Shell v5, CLI funcional sin `.specify/`, guardrails ejecutables offline y cobertura automatizada mediante `node --test`.
 
+### ADR-012: Adopción de Estándares Abiertos AAIF 2026–2027 (Agent Skills, A2A v1.0 Agent Card) y RDD
+- **Fecha**: 2027-01-01
+- **Contexto**: La **Agentic AI Foundation (AAIF)** bajo la Linux Foundation consolidó los cuatro estándares abiertos de agentes (`AGENTS.md`, `MCP`, `Agent Skills` / `agentskills.io` y `A2A v1.0`), mientras que el ecosistema Gentleman (`gentle-ai` / `gentle-shell`) integró **RDD (*Bounded Review*)** junto a ODD y memoria persistente. `elite-agent-bootstrap` necesitaba validación formal de skills y soporte nativo de descubrimiento A2A v1.0.
+- **Decisión**:
+  1. Crear `schemas/skill.schema.json` y `schemas/agent-card.schema.json` alineados con `agentskills.io/specification` y A2A v1.0.
+  2. Implementar `lib/standards/StandardsValidator.js` (cero dependencias) para parsear y validar `SKILL.md` (frontmatter, kebab-case, coincidencia con directorio, límite de 500 líneas y sincronización `skills/` ↔ `.agents/skills/`) y generar/validar `.well-known/agent-card.json` desde `.agents/registry.json`.
+  3. Normalizar el frontmatter de las 7 skills del repositorio con `license`, `compatibility` y `metadata` y generar `.well-known/agent-card.json`.
+  4. Añadir comandos `agent skills [validate|list]` y `agent card [generate|validate]` en `bin/cli.js`, scripts `test:skills` / `test:card` en `package.json`, gates en `.github/workflows/spec-quality-gate.yml` y guía `docs/aaif-standards-2027.md`.
+- **Consecuencias**: Plantilla interoperable con los 4 pilares AAIF (+70 arneses de Agent Skills y descubrimiento A2A v1.0), validación determinista en CI y documentación sincronizada.
+
 ---
 
 ## 🗺️ Historial de Fases e Hitos
@@ -148,6 +158,7 @@ Este archivo actúa como la memoria a largo plazo del proyecto, documentando la 
 | **v2 - Fase 6** | Integración del Starter Pack de Skills (skills.sh) y comando install-skills-pack | ✅ Completado | 2026-10-01 |
 | **v2 - Fase 7** | Integración del Pack de Servidores MCP Esenciales y comando install-mcp-pack | ✅ Completado | 2026-10-01 |
 | **v2 - Fase 8** | Sincronización ODD Gentle Shell v5, Guardrails Deterministas y Work-Unit Commits | ✅ Completado | 2026-11-26 |
+| **v2 - Fase 9** | Adopción de Estándares AAIF 2026–2027 (Agent Skills, A2A v1.0 Agent Card) y RDD | ✅ Completado | 2027-01-01 |
 
 
 
